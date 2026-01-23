@@ -50,15 +50,12 @@ const questions = [
         correct: 1
     }
 ];
-
 let currentQuestion = 0;
 let score = 0;
 let selectedAnswer = null;
-
 function renderQuestion() {
     const quizContent = document.getElementById('quizContent');
     const question = questions[currentQuestion];
-
     quizContent.innerHTML = `
         <div class="question-card">
             <div style="text-align: center; color: var(--text-muted); margin-bottom: 1rem;">
@@ -79,30 +76,19 @@ function renderQuestion() {
             </div>
         </div>
     `;
-
     updateProgress();
 }
-
 function selectAnswer(index) {
     selectedAnswer = index;
-
-    // Remove previous selection
     document.querySelectorAll('.option').forEach(opt => {
         opt.classList.remove('selected');
     });
-
-    // Add selection to clicked option
     document.querySelectorAll('.option')[index].classList.add('selected');
-
-    // Enable submit button
     document.getElementById('submitBtn').disabled = false;
 }
-
 function submitAnswer() {
     const question = questions[currentQuestion];
     const options = document.querySelectorAll('.option');
-
-    // Disable all options
     options.forEach((opt, index) => {
         opt.style.pointerEvents = 'none';
         if (index === question.correct) {
@@ -111,17 +97,12 @@ function submitAnswer() {
             opt.classList.add('incorrect');
         }
     });
-
-    // Check if answer is correct
     if (selectedAnswer === question.correct) {
         score++;
     }
-
-    // Move to next question after delay
     setTimeout(() => {
         currentQuestion++;
         selectedAnswer = null;
-
         if (currentQuestion < questions.length) {
             renderQuestion();
         } else {
@@ -129,20 +110,16 @@ function submitAnswer() {
         }
     }, 1500);
 }
-
 function updateProgress() {
     const progress = ((currentQuestion) / questions.length) * 100;
     document.getElementById('progressBar').style.width = progress + '%';
 }
-
 function showResults() {
     document.getElementById('quizContent').style.display = 'none';
     document.getElementById('resultScreen').style.display = 'block';
     document.getElementById('progressBar').style.width = '100%';
-
     const percentage = (score / questions.length) * 100;
     document.getElementById('finalScore').textContent = `${score} / ${questions.length}`;
-
     let message = '';
     if (percentage === 100) {
         message = '🏆 Perfect! You\'re a weather expert!';
@@ -153,10 +130,8 @@ function showResults() {
     } else {
         message = '🌧️ Keep studying! Weather is fascinating!';
     }
-
     document.getElementById('scoreMessage').textContent = message;
 }
-
 function restartQuiz() {
     currentQuestion = 0;
     score = 0;
@@ -165,8 +140,6 @@ function restartQuiz() {
     document.getElementById('resultScreen').style.display = 'none';
     renderQuestion();
 }
-
-// Start the quiz
 document.addEventListener('DOMContentLoaded', () => {
     renderQuestion();
 });

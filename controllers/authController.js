@@ -1,5 +1,4 @@
 const authService = require('../services/authService');
-
 class AuthController {
     async register(req, res, next) {
         try {
@@ -10,20 +9,15 @@ class AuthController {
             next(err);
         }
     }
-
     async login(req, res, next) {
         try {
             const { email, password } = req.body;
             const user = await authService.loginUser(email, password);
-
-            // Set session
             req.session.userId = user.id;
-
             res.status(200).json({ message: 'Login successful', user });
         } catch (err) {
             next(err);
         }
     }
 }
-
 module.exports = new AuthController();

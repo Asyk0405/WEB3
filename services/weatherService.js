@@ -1,11 +1,8 @@
 const axios = require('axios');
 const dotenv = require('dotenv');
-
 dotenv.config();
-
 const API_KEY = process.env.OPENWEATHER_API_KEY;
 const BASE_URL = 'https://api.openweathermap.org/data/2.5/weather';
-
 const getWeatherData = async (city) => {
     try {
         const response = await axios.get(BASE_URL, {
@@ -15,9 +12,7 @@ const getWeatherData = async (city) => {
                 units: 'metric'
             }
         });
-
         const data = response.data;
-
         const weatherInfo = {
             city: data.name,
             country: data.sys.country,
@@ -34,7 +29,6 @@ const getWeatherData = async (city) => {
             wind_speed: data.wind.speed,
             rain_volume_3h: data.rain ? data.rain['3h'] || 0 : 0
         };
-
         return weatherInfo;
     } catch (error) {
         if (error.response) {
@@ -49,7 +43,6 @@ const getWeatherData = async (city) => {
         }
     }
 };
-
 module.exports = {
     getWeatherData
 };
