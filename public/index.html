@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ignis - Modern Web Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav>
+        <div class="logo">Ignis</div>
+        <div class="nav-links">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                <span class="theme-icon">🌙</span>
+                <span class="theme-text">Dark</span>
+            </button>
+            <a href="login.html" class="nav-btn btn-text">Login</a>
+            <a href="register.html" class="nav-btn btn-primary">Get Started</a>
+        </div>
+    </nav>
+    <div class="container">
+        <div class="glass-card" style="text-align: center; max-width: 600px;">
+            <h1
+                style="font-size: 3rem; background: linear-gradient(to right, #fff, #a5b4fc); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                Ignis Platform</h1>
+            <p class="subtitle" style="font-size: 1.1rem; margin-top: 1rem;">
+                A modern web platform built with Node.js, Express, PostgreSQL, and MongoDB.
+            </p>
+            <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 2rem;">
+                <a href="register.html" class="btn-submit" style="width: auto; padding: 1rem 2rem;">Create Account</a>
+            </div>
+        </div>
+    </div>
+    <script src="theme.js"></script>
+</body>
+
+</html>

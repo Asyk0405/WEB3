@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Ignis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav>
+        <div class="logo">Ignis</div>
+        <div class="nav-links">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                <span class="theme-icon">🌙</span>
+                <span class="theme-text">Dark</span>
+            </button>
+            <a href="dashboard.html" class="nav-btn btn-text">Dashboard</a>
+            <button id="logoutBtn" class="nav-btn btn-text">Logout</button>
+        </div>
+    </nav>
+    <div class="container">
+        <div class="glass-card">
+            <h1>User Profile</h1>
+            <p class="subtitle">Your personal information</p>
+
+            <div id="loading" style="text-align: center;">Loading...</div>
+            <div id="error-msg" class="error-message"></div>
+
+            <div id="profile-content" class="profile-info" style="display: none;">
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <div style="position: relative; display: inline-block;">
+                        <img id="profilePicture" src="" alt="Profile Picture"
+                            style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary); background: rgba(255,255,255,0.1);">
+                        <label for="photoInput"
+                            style="position: absolute; bottom: 0; right: 0; background: var(--primary); border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 2px solid var(--bg-primary);">
+                            <span style="font-size: 1.2rem;">📷</span>
+                        </label>
+                        <input type="file" id="photoInput" accept="image/*" style="display: none;">
+                    </div>
+                    <div id="uploadStatus" style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--text-muted);">
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">Username</span>
+                    <span class="info-value" id="username"></span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Email</span>
+                    <span class="info-value" id="email"></span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Member Since</span>
+                    <span class="info-value" id="joined"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="theme.js"></script>
+    <script src="profile.js"></script>
+</body>
+
+</html>
